@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09070d">
+<title>MuscleIQ — Train with intelligence</title>
+<style>
+:root{--bg:#09070d;--panel:#17111f;--panel2:#21172e;--line:#38294a;--text:#f2f7f3;--muted:#a6b5aa;--green:#d8c7ff;--green2:#a78bfa;--gold:#e7c77c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#09070deF;backdrop-filter:blur(12px);z-index:5}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.11em;font-size:21px}.brand span{color:var(--green2)}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:14px}.navlinks a{color:inherit;text-decoration:none}.pill{border:1px solid #594477;border-radius:999px;padding:7px 12px;color:var(--green);font-size:12px}
+.hero{padding:70px 0 42px;display:grid;grid-template-columns:1.2fr .8fr;gap:38px;align-items:center}.eyebrow{color:var(--green2);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,70px);line-height:1.02;letter-spacing:-.05em;margin:16px 0}.hero h1 em{color:var(--green);font-style:normal}.hero p{color:var(--muted);max-width:570px;font-size:18px}.hero-card{background:linear-gradient(145deg,#302044,#17111f);border:1px solid #49345f;border-radius:24px;padding:25px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}.hero-card:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #b89aff55;border-radius:50%;right:-45px;top:20px;box-shadow:0 0 0 28px #b89aff11,0 0 0 58px #b89aff08}.hero-card strong{font-size:28px;max-width:250px;z-index:1}.statrow{display:flex;gap:22px;color:var(--muted);font-size:13px;z-index:1}.statrow b{display:block;color:var(--green);font-size:20px}
+section{padding:32px 0 55px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.sectionhead h2{font-size:30px;letter-spacing:-.03em;margin:4px 0}.sectionhead p{margin:0;color:var(--muted);font-size:14px}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:23px}.panel h3{margin:0 0 5px;font-size:19px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.muscles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.muscle{border:1px solid var(--line);background:#120d18;color:var(--text);border-radius:12px;padding:12px 7px;font-size:13px}.muscle:hover,.muscle.active{border-color:var(--green2);background:#302044;color:var(--green)}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:13px;color:var(--muted)}select,input{background:#120d18;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;outline:none}select:focus,input:focus{border-color:var(--green2)}.primary{width:100%;border:0;border-radius:12px;background:var(--green);color:#1a1028;font-weight:800;padding:14px;margin-top:9px}.primary:hover{background:#eadfff}.result{display:none;margin-top:18px}.result.show{display:block}.resulttop{display:flex;justify-content:space-between;gap:10px;align-items:center}.tag{font-size:11px;color:var(--green);border:1px solid #594477;padding:5px 9px;border-radius:999px}.exercise{border-top:1px solid var(--line);padding:15px 0}.exercise h4{margin:0 0 4px}.exercise p{color:var(--muted);font-size:13px;margin:0 0 7px}.details{font-size:12px;color:var(--green)}.note{background:#21172e;border-radius:12px;padding:13px;color:var(--muted);font-size:12px;margin-top:12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.feature .ico{font-size:23px}.feature h3{font-size:16px;margin:9px 0 5px}.feature p{font-size:13px;color:var(--muted);margin:0}
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:16px}.price{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:23px}.price.premium{border-color:#63876d;background:linear-gradient(145deg,#2b1d3d,#17111f)}.price h3{margin:0}.amount{font-size:32px;font-weight:850;margin:10px 0}.amount small{font-size:13px;color:var(--muted);font-weight:500}.price ul{padding-left:18px;color:var(--muted);font-size:13px;line-height:2}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.footerrow{display:flex;justify-content:space-between;gap:20px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-card{min-height:210px}.builder{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}.navlinks{display:none}.pricing{grid-template-columns:1fr}}
+@media(max-width:440px){.features{grid-template-columns:1fr}.muscles{grid-template-columns:repeat(2,1fr)}.wrap{padding:0 16px}.panel{padding:17px}}
+
+.anatomy{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.body-stage{position:relative;min-height:340px;background:radial-gradient(ellipse at center,#2a1c3b 0%,#120d18 68%);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.body-stage svg{height:310px;width:100%;max-width:270px}
+.body-silhouette{fill:#55436b;stroke:#a78bfa;stroke-width:1.5}
+.body-detail{fill:none;stroke:#a78bfa;stroke-width:1.2;opacity:.55;stroke-linecap:round}
+.hotspot{position:absolute;transform:translate(-50%,-50%);border:1px solid #c4b5fd;background:#251737;color:#f5f0ff;border-radius:999px;padding:6px 9px;font-size:11px;white-space:nowrap;box-shadow:0 3px 12px #0008}
+.hotspot:hover,.hotspot.active{background:#a78bfa;color:#160d22;border-color:#e9ddff}
+.anatomy-controls{display:flex;gap:8px;margin-bottom:12px}
+.anatomy-controls button{border:1px solid var(--line);background:#120d18;color:var(--muted);border-radius:999px;padding:8px 14px;font-size:12px}
+.anatomy-controls button.active{background:#302044;color:#eadfff;border-color:#a78bfa}
+.anatomy-help{color:var(--muted);font-size:12px;margin-top:10px}
+@media(max-width:760px){.anatomy{grid-template-columns:1fr}.body-stage{min-height:320px}}
+
+
+.ai-chat{background:linear-gradient(145deg,#1d1428,#110d17);border:1px solid #49345f;border-radius:20px;overflow:hidden}
+.chat-head{padding:18px 20px;border-bottom:1px solid #38294a;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ai-status{display:inline-flex;align-items:center;gap:7px;color:#c4b5d9;font-size:12px}
+.ai-dot{width:8px;height:8px;background:#a78bfa;border-radius:50%;display:inline-block}
+.chat-log{padding:18px;display:flex;flex-direction:column;gap:12px;min-height:190px;max-height:360px;overflow:auto}
+.chat-bubble{max-width:88%;padding:12px 14px;border-radius:14px;font-size:13px;white-space:pre-wrap}
+.chat-bubble.bot{background:#241a31;border:1px solid #49345f;color:#eee7fa;align-self:flex-start}
+.chat-bubble.user{background:#a78bfa;color:#180f24;align-self:flex-end;font-weight:600}
+.chat-examples{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 14px}
+.chat-examples button{border:1px solid #594477;background:#160f20;color:#d8c7ff;border-radius:999px;padding:7px 10px;font-size:11px}
+.chat-compose{display:flex;gap:9px;padding:14px 18px;border-top:1px solid #38294a}
+.chat-compose input{flex:1;min-width:0}
+.chat-compose button{border:0;background:#a78bfa;color:#180f24;border-radius:10px;padding:0 16px;font-weight:800}
+.chat-disclaimer{padding:0 18px 16px;color:#a6b5aa;font-size:11px}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">MUSCLE<span>IQ</span></div><nav class="navlinks"><a href="#builder">Workout builder</a><a href="#features">Features</a><a href="#plans">Membership</a></nav><div class="pill">YOUR AI FITNESS COMPANION</div></div></header>
+<main>
+<div class="wrap">
+<div class="hero">
+ <div><div class="eyebrow">Train with a plan</div><h1>Know your muscles.<br><em>Build with purpose.</em></h1><p>Choose a muscle group, tell MuscleIQ your experience and equipment, and get a clear workout plan with sets, reps, rest, and exercise guidance.</p><a href="#builder"><button class="primary" style="width:auto;padding:13px 22px">Build my workout&nbsp; →</button></a></div>
+ <div class="hero-card"><div class="eyebrow">SMARTER TRAINING STARTS HERE</div><strong>A better plan for every rep.</strong><div class="statrow"><div><b>01</b>Pick a muscle</div><div><b>02</b>Set your level</div><div><b>03</b>Train smart</div></div></div>
+</div>
+<section id="builder">
+
+ <div class="panel" style="margin-bottom:18px">
+  <div class="sectionhead" style="margin-bottom:12px"><div><div class="eyebrow">Interactive anatomy</div><h2 style="font-size:23px">Choose a muscle on the body</h2><p>Switch views and tap a highlighted area to select your workout target.</p></div><span class="pill">MUSCLE MAP</span></div>
+  <div class="anatomy-controls"><button class="active" id="frontView">Front view</button><button id="backView">Back view</button></div>
+  <div class="anatomy">
+   <div class="body-stage" id="bodyStage" style="touch-action:none">
+    <canvas id="muscleCanvas" aria-label="Interactive 3D muscle model. Drag to rotate, scroll or pinch to zoom, and tap a muscle to select it." style="width:100%;height:340px;display:block"></canvas>
+    <div style="position:absolute;left:12px;bottom:10px;color:#c4b5d9;background:#120d18cc;border:1px solid #594477;border-radius:9px;padding:6px 9px;font-size:11px;pointer-events:none">Drag to rotate · Scroll/pinch to zoom · Tap a muscle</div>
+   </div>
+   <div><h3 id="anatomyTitle">Front muscle groups</h3><p class="sub" id="anatomyDescription">Tap a muscle label on the diagram. Your selection will carry over to the workout generator.</p><div class="note">The diagram is a simplified training guide, not a medical or anatomical diagnostic tool.</div></div>
+  </div>
+ </div>
+
+ <div class="sectionhead"><div><div class="eyebrow">Workout generator</div><h2>What are we training?</h2><p>Choose your target and customize your session.</p></div><span class="pill">FREE TOOL</span></div>
+ <div class="builder">
+  <div class="panel"><h3>1. Select a muscle group</h3><p class="sub">Pick the area you want to focus on today.</p>
+   <div class="muscles" id="muscles">
+    <button class="muscle active" data-muscle="Chest">Chest</button><button class="muscle" data-muscle="Back">Back</button><button class="muscle" data-muscle="Shoulders">Shoulders</button><button class="muscle" data-muscle="Biceps">Biceps</button><button class="muscle" data-muscle="Triceps">Triceps</button><button class="muscle" data-muscle="Abs">Abs</button><button class="muscle" data-muscle="Quads">Quads</button><button class="muscle" data-muscle="Hamstrings">Hamstrings</button><button class="muscle" data-muscle="Glutes">Glutes</button><button class="muscle" data-muscle="Calves">Calves</button><button class="muscle" data-muscle="Traps">Traps</button><button class="muscle" data-muscle="Forearms">Forearms</button>
+   </div>
+   <div class="field"><label for="level">Your experience</label><select id="level"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
+   <div class="field"><label for="equipment">Available equipment</label><select id="equipment"><option value="Gym">Full gym</option><option value="Dumbbells">Dumbbells</option><option value="Bodyweight">Bodyweight only</option></select></div>
+   <div class="field"><label for="duration">Workout length</label><select id="duration"><option value="30">About 30 minutes</option><option value="45" selected>About 45 minutes</option><option value="60">About 60 minutes</option></select></div>
+   <button class="primary" id="generate">Generate my workout →</button>
+  </div>
+  <div class="panel"><div class="resulttop"><div><h3>Your workout plan</h3><p class="sub" id="resultSub">Your plan will appear here.</p></div><span class="tag">MUSCLEIQ PLAN</span></div>
+   <div id="placeholder" style="padding:32px 8px;text-align:center;color:var(--muted)"><div style="font-size:38px">✦</div><b style="color:var(--text)">Ready when you are</b><p style="font-size:13px">Select a muscle group and generate your workout to see exercises and training details.</p></div>
+   <div id="result" class="result"></div>
+  </div>
+ </div>
+</section>
+
+<section id="ai-coach">
+ <div class="sectionhead"><div><div class="eyebrow">MuscleIQ coach</div><h2>Ask your training questions.</h2><p>Get clear guidance on exercises, muscle groups and training basics.</p></div><span class="pill">COACH PREVIEW</span></div>
+ <div class="ai-chat">
+  <div class="chat-head"><div><b>MuscleIQ Coach</b><div class="ai-status"><span class="ai-dot"></span> Interactive demo</div></div><span class="tag">BETA PREVIEW</span></div>
+  <div class="chat-log" id="chatLog" aria-live="polite">
+   <div class="chat-bubble bot">Hey! I'm your MuscleIQ training guide. Ask me about a muscle group, exercise form, sets and reps, or how to plan a balanced routine.\n\nWhat are you working on today?</div>
+  </div>
+  <div class="chat-examples">
+   <button type="button" data-prompt="How can I train my triceps safely?">Train triceps</button>
+   <button type="button" data-prompt="What exercises work the upper chest?">Upper chest</button>
+   <button type="button" data-prompt="How do I progressively improve my workouts?">Progression</button>
+   <button type="button" data-prompt="How much should I rest between sets?">Rest times</button>
+  </div>
+  <form class="chat-compose" id="chatForm">
+   <input id="chatInput" maxlength="500" placeholder="Ask MuscleIQ a question..." aria-label="Ask MuscleIQ a question" required>
+   <button type="submit">Send</button>
+  </form>
+  <div class="chat-disclaimer">This is a website demo with sample responses, not a live AI connection yet. Training guidance is general education, not medical advice.</div>
+ </div>
+</section>
+
+<section id="features"><div class="sectionhead"><div><div class="eyebrow">Made for your training</div><h2>More than a list of exercises.</h2><p>Useful tools to help make every session count.</p></div></div>
+ <div class="features"><div class="feature"><div class="ico">🎯</div><h3>Targeted workouts</h3><p>Build sessions around a muscle group and your training level.</p></div><div class="feature"><div class="ico">📋</div><h3>Clear instructions</h3><p>See sets, reps, rest times and simple technique reminders.</p></div><div class="feature"><div class="ico">🔁</div><h3>Flexible equipment</h3><p>Choose gym equipment, dumbbells or bodyweight options.</p></div><div class="feature"><div class="ico">📈</div><h3>Progress guidance</h3><p>Learn how to gradually progress while keeping good form.</p></div><div class="feature"><div class="ico">🧠</div><h3>Understand the muscle</h3><p>Learn the main muscles involved in each movement.</p></div><div class="feature"><div class="ico">⭐</div><h3>Premium coming soon</h3><p>Save plans, track training history and build longer programs.</p></div></div>
+</section>
+<section id="plans"><div class="sectionhead"><div><div class="eyebrow">Membership</div><h2>Start free. Go further.</h2><p>Premium is planned for a future launch.</p></div></div>
+ <div class="pricing"><div class="price"><h3>Free</h3><div class="amount">$0 <small>/ always</small></div><ul><li>Muscle-focused workout builder</li><li>Exercise details and rest guidance</li><li>Equipment options</li></ul><span class="tag">AVAILABLE IN THIS DEMO</span></div><div class="price premium"><h3>MuscleIQ Premium</h3><div class="amount">Coming soon</div><ul><li>Save and revisit workouts</li><li>Personalized multi-week plans</li><li>Workout history and progress tracking</li><li>More customization</li></ul><span class="tag">PLANNED FEATURES</span></div></div>
+</section>
+</div></main>
+<footer><div class="wrap footerrow"><div><b class="brand">MUSCLE<span>IQ</span></b><div>Train with intelligence.</div></div><div>Training information is educational and not medical advice. Stop if an exercise causes pain and ask a qualified professional about injuries or health concerns.<br>© 2026 MuscleIQ. Demo website.</div></div></footer>
+<script>
+const plans={
+Chest:[["Dumbbell bench press","Press the weights above your chest while keeping your wrists steady.","3 × 8–12","Chest, triceps and front delts"],["Incline dumbbell press","Use a slight incline and lower the weights with control.","3 × 8–12","Upper chest, triceps and front delts"],["Cable chest fly","Bring your hands together in a smooth arc without shrugging.","2 × 12–15","Chest"],["Push-ups","Keep your body in a straight line and use a comfortable range.","2 × 8–15","Chest, triceps and shoulders"]],
+Back:[["Lat pulldown","Pull the bar toward your upper chest without leaning far back.","3 × 8–12","Lats and upper back"],["Chest-supported row","Pull elbows back and pause briefly without jerking.","3 × 8–12","Mid-back and lats"],["Seated cable row","Keep your torso steady and control the return.","2 × 10–12","Mid-back"],["Straight-arm pulldown","Keep a soft bend in your elbows and move from the shoulders.","2 × 12–15","Lats"]],
+Shoulders:[["Seated dumbbell shoulder press","Press overhead in a comfortable range without arching your back.","3 × 8–12","Front and side delts"],["Dumbbell lateral raise","Raise arms out to the sides with a slight elbow bend.","3 × 12–15","Side delts"],["Reverse pec deck","Move arms outward while keeping shoulders relaxed.","3 × 12–15","Rear delts"],["Cable lateral raise","Lift smoothly and avoid swinging your torso.","2 × 12–15","Side delts"]],
+Biceps:[["Dumbbell curl","Keep elbows near your sides and lower slowly.","3 × 8–12","Biceps"],["Incline dumbbell curl","Let arms extend comfortably and avoid swinging.","2 × 10–12","Biceps, especially long head"],["Hammer curl","Keep palms facing inward throughout the curl.","3 × 10–12","Brachialis and brachioradialis"]],
+Triceps:[["Cable rope pushdown","Keep elbows close to your sides and extend without rocking.","3 × 10–12","Triceps"],["Overhead cable extension","Keep upper arms steady and use a comfortable stretch.","3 × 10–12","Triceps long head"],["Close-grip push-up","Keep elbows at a comfortable angle and body aligned.","2 × 8–12","Triceps and chest"]],
+Abs:[["Dead bug","Brace your core and slowly extend opposite arm and leg.","3 × 8–10 each side","Deep core"],["Cable crunch","Curl your ribs toward your pelvis without pulling your neck.","3 × 10–15","Rectus abdominis"],["Side plank","Keep hips lifted and body aligned.","2 × 20–40 sec each side","Obliques and deep core"]],
+Quads:[["Goblet squat","Keep your whole foot planted and knees tracking with toes.","3 × 8–12","Quadriceps and glutes"],["Leg press","Use a controlled range that keeps your hips supported.","3 × 10–12","Quadriceps and glutes"],["Leg extension","Extend smoothly and avoid bouncing at the top.","2 × 12–15","Quadriceps"]],
+Hamstrings:[["Dumbbell Romanian deadlift","Push hips back with a neutral spine and soft knees.","3 × 8–12","Hamstrings and glutes"],["Seated leg curl","Curl smoothly and control the return.","3 × 10–15","Hamstrings"],["Glute bridge","Drive through your feet and avoid overextending your back.","2 × 12–15","Glutes and hamstrings"]],
+Glutes:[["Dumbbell hip thrust","Keep ribs down and pause briefly at the top.","3 × 8–12","Gluteus maximus"],["Goblet squat","Use a controlled depth that feels comfortable.","3 × 10–12","Glutes and quads"],["Cable kickback","Move from the hip without arching your lower back.","2 × 12–15 each side","Glutes"]],
+Calves:[["Standing calf raise","Rise smoothly, pause at the top and lower under control.","3 × 10–15","Gastrocnemius and soleus"],["Seated calf raise","Use a controlled full range without bouncing.","3 × 12–15","Soleus"],["Single-leg calf raise","Hold support for balance and move slowly.","2 × 10 each side","Calves"]],
+Traps:[["Dumbbell shrug","Lift shoulders straight up without rolling them.","3 × 10–15","Upper trapezius"],["Chest-supported high row","Pull elbows out and back with control.","3 × 10–12","Mid and upper traps, rear delts"],["Farmer carry","Walk tall with weights at your sides and steady steps.","3 × 30 sec","Traps and grip"]],
+Forearms:[["Wrist curl","Support your forearms and move only at the wrists.","2 × 12–15","Wrist flexors"],["Reverse wrist curl","Use a light load and lift the backs of your hands.","2 × 12–15","Wrist extensors"],["Farmer carry","Hold weights securely and walk with steady posture.","3 × 30 sec","Grip and forearms"]]
+};
+let selected="Chest";
+
+document.querySelectorAll(".hotspot").forEach(b=>b.addEventListener("click",()=>{
+ selected=b.dataset.muscle;
+ document.querySelectorAll(".muscle").forEach(x=>x.classList.toggle("active",x.dataset.muscle===selected));
+ document.querySelectorAll(".hotspot").forEach(x=>x.classList.toggle("active",x.dataset.muscle===selected));
+ document.getElementById("anatomyDescription").textContent=selected+" selected. Generate your workout below to see exercises and training details.";
+ document.getElementById("anatomyTitle").textContent=selected+" selected";
+}));
+function setAnatomyView(view){
+ document.getElementById("frontView").classList.toggle("active",view==="front");
+ document.getElementById("backView").classList.toggle("active",view==="back");
+ document.getElementById("anatomyTitle").textContent=view==="front"?"Front muscle groups":"Back muscle groups";
+ document.getElementById("anatomyDescription").textContent="Drag the model to rotate it, zoom in, and tap a muscle group to select it.";
+ window.muscleIQSetView && window.muscleIQSetView(view);
+}
+document.getElementById("frontView").addEventListener("click",()=>setAnatomyView("front"));
+document.getElementById("backView").addEventListener("click",()=>setAnatomyView("back"));
+
+document.querySelectorAll(".muscle").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".muscle").forEach(x=>x.classList.remove("active"));b.classList.add("active");selected=b.dataset.muscle;document.querySelectorAll(".hotspot").forEach(x=>x.classList.toggle("active",x.dataset.muscle===selected));document.getElementById("anatomyTitle").textContent=selected+" selected";}));
+document.getElementById("generate").addEventListener("click",()=>{
+ const level=document.getElementById("level").value,equip=document.getElementById("equipment").value,duration=+document.getElementById("duration").value;
+ let exercises=plans[selected].slice();
+ if(equip==="Bodyweight") exercises=exercises.filter(x=>/push-up|dead bug|side plank|goblet squat|glute bridge|single-leg|farmer carry/i.test(x[0])).concat(exercises.filter(x=>/push-up|dead bug|side plank|goblet squat|glute bridge|single-leg|farmer carry/i.test(x[0])).length?[]:[["Controlled bodyweight movement","Use a comfortable range and focus on steady technique.","2 × 8–12",selected]]);
+ if(equip==="Dumbbells") exercises=exercises.filter(x=>/dumbbell|push-up|goblet|dead bug|side plank|glute bridge|farmer carry/i.test(x[0])).concat(exercises.filter(x=>/dumbbell|push-up|goblet|dead bug|side plank|glute bridge|farmer carry/i.test(x[0])).length?[]:[["Dumbbell movement variation","Choose a manageable weight and move with control.","2 × 10–12",selected]]);
+ if(level==="Beginner") exercises=exercises.slice(0,3).map(x=>[x[0],x[1],x[2].replace(/^3/,"2").replace(/^2/,"2"),x[3]]);
+ if(duration===30) exercises=exercises.slice(0,3); if(duration===60 && exercises.length<4) exercises=exercises.concat(plans[selected].slice(0,1));
+ const result=document.getElementById("result");document.getElementById("placeholder").style.display="none";result.classList.add("show");
+ document.getElementById("resultSub").textContent=selected+" • "+level+" • "+duration+" minutes";
+ result.innerHTML=exercises.map((x,i)=>`<div class="exercise"><h4>${i+1}. ${x[0]}</h4><p>${x[1]}</p><div class="details">${x[2]} &nbsp; • &nbsp; ${x[3]}</div></div>`).join("")+`<div class="note"><b style="color:var(--text)">Training tips</b><br>Warm up for 5–10 minutes. Choose a load you can control with good technique, rest about 60–120 seconds between sets, and stop if you feel pain. This is a sample workout generator, not a live AI coach yet.</div>`;
+});
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const canvas = document.getElementById('muscleCanvas');
+const stage = document.getElementById('bodyStage');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#17111f');
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+camera.position.set(0, 1.15, 7.4);
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+scene.add(new THREE.HemisphereLight(0xdccaff, 0x21142d, 2.0));
+const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+keyLight.position.set(3,5,6); scene.add(keyLight);
+const rimLight = new THREE.PointLight(0x9e65ff, 28, 12);
+rimLight.position.set(-3,2,-3); scene.add(rimLight);
+
+const model = new THREE.Group(); scene.add(model);
+const selectable = [];
+const baseMat = new THREE.MeshStandardMaterial({color:0x57496a, roughness:.62, metalness:.04});
+const muscleMat = new THREE.MeshStandardMaterial({color:0x9a72c9, roughness:.5, metalness:.04});
+const accentMat = new THREE.MeshStandardMaterial({color:0xb58be8, roughness:.48});
+const darkMat = new THREE.MeshStandardMaterial({color:0x352744, roughness:.7});
+const sphere = new THREE.SphereGeometry(1, 32, 24);
+
+function part(name, group, pos, scale, material=muscleMat, rot=[0,0,0]) {
+ const mesh = new THREE.Mesh(sphere, material.clone());
+ mesh.name = name; mesh.userData.muscle = group;
+ mesh.position.set(...pos); mesh.scale.set(...scale); mesh.rotation.set(...rot);
+ mesh.castShadow = true; mesh.receiveShadow = true;
+ model.add(mesh); selectable.push(mesh); return mesh;
+}
+function base(pos, scale, rot=[0,0,0]) {
+ const m = new THREE.Mesh(sphere, baseMat);
+ m.position.set(...pos); m.scale.set(...scale); m.rotation.set(...rot);
+ m.castShadow=true; model.add(m); return m;
+}
+
+// Head, neck, torso and pelvis.
+base([0,2.23,0],[.34,.43,.31]);
+base([0,1.72,0],[.18,.28,.18]);
+base([0,.92,0],[.67,.88,.31]);
+base([0,-.03,0],[.48,.39,.29]);
+// Torso muscle regions, front/back selectable.
+part('Chest','Chest',[-.31,1.25,.285],[.32,.35,.13],accentMat,[0,0,-.08]);
+part('Chest','Chest',[.31,1.25,.285],[.32,.35,.13],accentMat,[0,0,.08]);
+part('Abs','Abs',[0,.67,.305],[.27,.48,.075],muscleMat);
+part('Back','Back',[0,1.23,-.29],[.47,.58,.10],muscleMat);
+part('Traps','Traps',[0,1.77,-.16],[.37,.24,.13],accentMat);
+part('Traps','Traps',[0,1.72,.22],[.32,.18,.08],accentMat);
+// Shoulders and arms.
+for (const s of [-1,1]) {
+ part('Shoulders','Shoulders',[s*.72,1.55,0],[.25,.29,.25],accentMat,[0,0,s*-.18]);
+ part('Biceps','Biceps',[s*.91,1.12,.10],[.19,.39,.18],muscleMat,[0,0,s*-.10]);
+ part('Triceps','Triceps',[s*.92,1.12,-.10],[.18,.39,.16],accentMat,[0,0,s*-.10]);
+ part('Forearms','Forearms',[s*1.08,.48,.02],[.15,.43,.14],muscleMat,[0,0,s*-.08]);
+ base([s*1.15,.03,0],[.16,.20,.12]);
+}
+// Legs.
+for (const s of [-1,1]) {
+ part('Quads','Quads',[s*.29,-.72,.13],[.24,.60,.21],accentMat,[0,0,s*.035]);
+ part('Hamstrings','Hamstrings',[s*.29,-.72,-.13],[.22,.58,.17],muscleMat,[0,0,s*.035]);
+ part('Glutes','Glutes',[s*.25,-.10,-.20],[.27,.28,.16],accentMat);
+ part('Calves','Calves',[s*.30,-1.72,-.04],[.17,.49,.16],muscleMat,[0,0,s*.025]);
+ base([s*.30,-2.25,.08],[.18,.14,.31]);
+}
+// Slight anatomical grooves and a floor halo.
+const floor = new THREE.Mesh(new THREE.CircleGeometry(1.8,64), new THREE.MeshBasicMaterial({color:0x281a39,transparent:true,opacity:.55}));
+floor.rotation.x=-Math.PI/2; floor.position.y=-2.42; model.add(floor);
+model.position.y=.05;
+
+let targetRotation=0.15, currentRotation=0.15, zoom=7.4, dragging=false, lastX=0, lastY=0, moved=false;
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+function resize(){
+ const w=stage.clientWidth, h=stage.clientHeight;
+ renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage); resize();
+
+function render(){
+ requestAnimationFrame(render);
+ currentRotation += (targetRotation-currentRotation)*.12;
+ model.rotation.y=currentRotation;
+ camera.position.z += (zoom-camera.position.z)*.12;
+ camera.lookAt(0,.05,0);
+ renderer.render(scene,camera);
+}
+render();
+
+function selectMuscle(name){
+ if(!name) return;
+ window.muscleIQSelected = name;
+ document.querySelectorAll('.muscle').forEach(b=>b.classList.toggle('active',b.dataset.muscle===name));
+ document.getElementById('anatomyTitle').textContent=name+' selected';
+ document.getElementById('anatomyDescription').textContent=name+' selected. Generate your workout below to see exercises and training details.';
+ document.getElementById('result').classList.remove('show');
+ document.getElementById('placeholder').style.display='block';
+ document.getElementById('resultSub').textContent='Your plan will appear here.';
+ // Let the existing workout generator use the selected muscle.
+ const button=[...document.querySelectorAll('.muscle')].find(b=>b.dataset.muscle===name);
+ if(button) button.click();
+}
+canvas.addEventListener('pointerdown',e=>{dragging=true;moved=false;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{
+ if(!dragging)return;
+ const dx=e.clientX-lastX,dy=e.clientY-lastY;
+ if(Math.abs(dx)+Math.abs(dy)>2)moved=true;
+ targetRotation+=dx*.009;
+ model.rotation.x=Math.max(-.18,Math.min(.18,model.rotation.x+dy*.002));
+ lastX=e.clientX;lastY=e.clientY;
+});
+canvas.addEventListener('pointerup',e=>{
+ if(!dragging)return;dragging=false;
+ if(!moved){
+  const rect=canvas.getBoundingClientRect();
+  pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+  pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera(pointer,camera);
+  const hits=raycaster.intersectObjects(selectable,false);
+  if(hits.length)selectMuscle(hits[0].object.userData.muscle);
+ }
+});
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(5.3,Math.min(9.2,zoom+e.deltaY*.006));},{passive:false});
+let pinchStart=0;
+canvas.addEventListener('touchstart',e=>{if(e.touches.length===2)pinchStart=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);},{passive:true});
+canvas.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoom=Math.max(5.3,Math.min(9.2,zoom+(pinchStart-d)*.012));pinchStart=d;}},{passive:true});
+
+window.muscleIQSetView = view => { targetRotation = view==='front' ? 0 : Math.PI; };
+window.muscleIQSelected = 'Chest';
+</script>
+
+</body></html>
