@@ -1,1 +1,1 @@
-# muscleiq
+# MuscleIQ
