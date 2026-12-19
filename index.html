@@ -304,5 +304,99 @@ canvas.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hy
 window.muscleIQSetView = view => { targetRotation = view==='front' ? 0 : Math.PI; };
 window.muscleIQSelected = 'Chest';
 </script>
+<script>
 
+(() => {
+
+  const form = document.getElementById('chatForm');
+
+  const input = document.getElementById('chatInput');
+
+  const log = document.getElementById('chatLog');
+
+  const history = [];
+
+  if (!form || !input || !log) {
+
+    console.error('MuscleIQ chat elements not found.');
+
+    return;
+
+  }
+
+  function addMessage(message, type) {
+
+    const bubble = document.createElement('div');
+
+    bubble.className = 'chat-bubble ' + type;
+
+    bubble.textContent = message;
+
+    log.appendChild(bubble);
+
+    log.scrollTop = log.scrollHeight;
+
+    return bubble;
+
+  }
+
+  form.addEventListener('submit', async (event) => {
+
+    event.preventDefault();
+
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    addMessage(message, 'user');
+
+    input.value = '';
+
+    const loading = addMessage('Thinking...', 'bot');
+
+    try {
+
+      const response = await fetch('/api/chat', {
+
+        method: 'POST',
+
+        headers: { 'Content-Type': 'application/json' },
+
+        body: JSON.stringify({ message, history })
+
+      });
+
+      const data = await response.json();
+
+      loading.remove();
+
+      if (!response.ok) {
+
+        throw new Error(data.error || 'The AI coach could not respond.');
+
+      }
+
+      addMessage(data.reply, 'bot');
+
+      history.push(
+
+        { role: 'user', content: message },
+
+        { role: 'assistant', content: data.reply }
+
+      );
+
+    } catch (error) {
+
+      loading.remove();
+
+      addMessage(error.message || 'Something went wrong. Try again.', 'bot');
+
+    }
+
+  });
+
+})();
+
+</script>
 </body></html>
